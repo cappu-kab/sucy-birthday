@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tiny party</title>
+<meta name="claude:search" content="A tiny interactive birthday game in the browser. A cute blob character pops out of a gift, then you bake a cake and blow out candles, pop balloons, sing Happy Birthday on a little stage with tappable music pads, and read a typed letter with fireworks. Four reaction buttons (hug, dance, high-five, poke) work in every scene. Riso-print sticker look with cobalt, hot pink, mint and yellow. Also called a birthday e-card, a virtual party or a mini game gift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Itim&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="wob" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="3.2"/>
+  </filter>
+</svg>
+
+<main id="stage" data-scene="0">
+  <div class="rays"></div>
+
+  <header id="hud">
+    <ol id="stamps" aria-label="Progress"></ol>
+    <button id="mute" class="icon-btn" aria-pressed="false" aria-label="Mute sound">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+        <path d="M4 12h6l8-6v20l-8-6H4z" fill="#FFE14D" stroke="#14103A" stroke-width="3" stroke-linejoin="round"/>
+        <path class="wave" d="M22 11c3 3 3 7 0 10" fill="none" stroke="#14103A" stroke-width="3" stroke-linecap="round"/>
+        <path class="x" d="M21 10l8 12M29 10l-8 12" fill="none" stroke="#FF5B3A" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="scenes">
+
+    <!-- 0 · gift -->
+    <section class="scene on" id="s0" aria-label="The gift">
+      <h1 class="hero">
+        <span class="hero-a">psst,</span>
+        <span class="hero-b" id="heroName">you</span>
+        <span class="hero-c">a tiny party is waiting for you</span>
+        <span class="hero-jp">おたんじょうび おめでとう</span>
+      </h1>
+      <div class="play">
+        <img class="deco d0" src="assets/teddy.gif" alt="">
+        <p class="hint" id="giftHint">tap the gift</p>
+        <div class="slot"></div>
+        <button id="gift" class="gift" aria-label="Open the gift">
+          <svg viewBox="0 0 220 200" aria-hidden="true">
+            <defs>
+              <pattern id="gdots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="2.2" fill="#F2B800"/></pattern>
+            </defs>
+            <g class="box">
+              <rect x="30" y="92" width="160" height="100" rx="8" fill="#FFE14D" stroke="#14103A" stroke-width="6"/>
+              <rect x="33" y="95" width="154" height="94" rx="6" fill="url(#gdots)"/>
+              <rect x="97" y="92" width="26" height="100" fill="#FF4F9A" stroke="#14103A" stroke-width="6"/>
+            </g>
+            <g class="lid">
+              <rect x="20" y="62" width="180" height="38" rx="8" fill="#FFE14D" stroke="#14103A" stroke-width="6"/>
+              <rect x="97" y="62" width="26" height="38" fill="#FF4F9A" stroke="#14103A" stroke-width="6"/>
+              <ellipse cx="82" cy="48" rx="26" ry="15" transform="rotate(-22 82 48)" fill="#FF4F9A" stroke="#14103A" stroke-width="6"/>
+              <ellipse cx="138" cy="48" rx="26" ry="15" transform="rotate(22 138 48)" fill="#FF4F9A" stroke="#14103A" stroke-width="6"/>
+              <circle cx="110" cy="55" r="10" fill="#FF4F9A" stroke="#14103A" stroke-width="6"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <div class="dock"><button class="btn big next" hidden>Follow me</button></div>
+    </section>
+
+    <!-- 1 · cake -->
+    <section class="scene" id="s1" aria-label="Bake the cake">
+      <div class="title sticker"><b>Bake</b> the cake</div>
+      <div class="play">
+        <img class="deco d1" src="assets/teddy.gif" alt="">
+        <svg id="cake" viewBox="0 0 240 270" aria-hidden="true">
+          <ellipse cx="124" cy="246" rx="108" ry="15" fill="#14103A" opacity=".25"/>
+          <ellipse cx="120" cy="238" rx="104" ry="16" fill="#FFF8EC" stroke="#14103A" stroke-width="5"/>
+          <g id="layers"></g>
+        </svg>
+        <div class="slot"></div>
+      </div>
+      <div class="dock">
+        <div class="tray" id="tray">
+          <button class="chip" data-k="sponge"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="26" height="11" rx="3" fill="#FFC24B" stroke="#14103A" stroke-width="3"/><rect x="8" y="8" width="16" height="10" rx="3" fill="#FFD36E" stroke="#14103A" stroke-width="3"/></svg><span>sponge</span></button>
+          <button class="chip" data-k="cream"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14C4 8 28 8 28 14V17C26 22 24 22 22 18C20 24 17 24 16 18C14 24 11 23 10 18C8 22 6 22 4 17Z" fill="#FFF8EC" stroke="#14103A" stroke-width="3" stroke-linejoin="round"/></svg><span>cream</span></button>
+          <button class="chip" data-k="berries"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="20" r="7" fill="#FF5B3A" stroke="#14103A" stroke-width="3"/><circle cx="22" cy="18" r="6" fill="#FF4F9A" stroke="#14103A" stroke-width="3"/><path d="M11 13c0-5 5-8 8-8" fill="none" stroke="#14103A" stroke-width="3" stroke-linecap="round"/></svg><span>berries</span></button>
+          <button class="chip" data-k="candles"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="13" width="8" height="16" fill="#6EF2C0" stroke="#14103A" stroke-width="3"/><path d="M16 2c5 5 5 8 0 9-5-1-5-4 0-9z" fill="#FFE14D" stroke="#14103A" stroke-width="2.5" stroke-linejoin="round"/></svg><span>candles</span></button>
+        </div>
+        <button class="btn big" id="cakeBtn" hidden>Light the candles</button>
+        <button class="btn big next" hidden>Next</button>
+      </div>
+    </section>
+
+    <!-- 2 · balloons -->
+    <section class="scene" id="s2" aria-label="Pop the balloons">
+      <div class="title sticker"><b>Pop</b> the balloons</div>
+      <div class="score sticker" id="score" aria-live="polite">0 / 10</div>
+      <div class="play" id="sky"><img class="deco d2" src="assets/teddy.gif" alt=""><div class="slot"></div></div>
+      <div class="dock"><button class="btn big next" hidden>Next</button></div>
+    </section>
+
+    <!-- 3 · stage -->
+    <section class="scene" id="s3" aria-label="Sing along">
+      <div class="title sticker"><b>Sing</b> with me</div>
+      <div class="play stagearea">
+        <div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div>
+        <div class="spot"></div>
+        <div class="lyrics" id="lyrics" aria-live="polite"></div>
+        <div class="floor"></div>
+        <img class="deco d3" src="assets/teddy.gif" alt="">
+        <div class="slot"></div>
+      </div>
+      <div class="dock">
+        <div class="pads" id="pads"></div>
+        <div class="row">
+          <button class="btn" id="singBtn">Sing happy birthday</button>
+          <button class="btn next" hidden>Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · letter -->
+    <section class="scene" id="s4" aria-label="A letter for you">
+      <div class="title sticker"><b>For</b> you</div>
+      <div class="play">
+        <article class="paper" id="paper">
+          <h2 id="dear"></h2>
+          <div id="letterText"></div>
+          <p class="sig" id="sig"></p>
+        </article>
+        <svg class="stamp" id="stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="ring" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs>
+          <circle cx="60" cy="60" r="55" fill="none" stroke="#FF4F9A" stroke-width="5"/>
+          <circle cx="60" cy="60" r="29" fill="none" stroke="#FF4F9A" stroke-width="3"/>
+          <text font-family="Bagel Fat One, Mochiy Pop One, Arial Rounded MT Bold, sans-serif" font-size="13" fill="#FF4F9A" letter-spacing="1.5"><textPath href="#ring" id="stampText"></textPath></text>
+          <path d="M60 78C40 64 46 46 60 54C74 46 80 64 60 78Z" fill="#FF4F9A"/>
+        </svg>
+        <img class="deco d4" src="assets/teddy.gif" alt="">
+        <div class="slot"></div>
+      </div>
+      <div class="dock"><button class="btn" id="replay" hidden>Play it again</button></div>
+    </section>
+
+  </div>
+
+  <nav id="react" aria-label="Reactions">
+    <button class="rbtn" data-r="hug"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C2 17 6 5 16 11C26 5 30 17 16 27Z" fill="#FF4F9A" stroke="#14103A" stroke-width="3" stroke-linejoin="round"/></svg><span>hug</span><small>ぎゅー</small></button>
+    <button class="rbtn" data-r="dance"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="10" cy="24" rx="6" ry="4.5" fill="#6EF2C0" stroke="#14103A" stroke-width="3"/><path d="M15.5 23V6l11 3v5" fill="none" stroke="#14103A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>dance</span><small>おどる</small></button>
+    <button class="rbtn" data-r="five"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.6 8.2 8.9.8-6.7 5.9 2 8.7L16 22l-7.8 4.6 2-8.7L3.5 12l8.9-.8z" fill="#FFE14D" stroke="#14103A" stroke-width="3" stroke-linejoin="round"/></svg><span>high-five</span><small>いえーい</small></button>
+    <button class="rbtn" data-r="poke"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#FF5B3A" stroke="#14103A" stroke-width="3"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5" fill="none" stroke="#14103A" stroke-width="3.5" stroke-linecap="round"/></svg><span>poke</span><small>つん</small></button>
+  </nav>
+
+  <div id="fl"></div>
+  <canvas id="fx"></canvas>
+  <div id="wipe"><div class="w1"></div><div class="w2"></div></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
